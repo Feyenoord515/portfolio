@@ -19,26 +19,26 @@ const cv = {
     { label: 'GitHub', display: 'github.com/Feyenoord515', url: 'https://github.com/Feyenoord515' },
     { label: 'Portfolio', display: 'nahuelenriqueportfolio.netlify.app', url: 'https://nahuelenriqueportfolio.netlify.app/' }
   ],
-  profile: 'Desarrollador Full Stack con experiencia en automatización de procesos, integración de sistemas empresariales y desarrollo de soluciones e-commerce. Trabajo actualmente con tecnologías PERN/MERN, integraciones con SAP Business One Service Layer, desarrollo de APIs REST, y despliegue de soluciones en entornos como Google Cloud (Firebase, Cloud Functions, Maps API), Vercel y Netlify. Me apasiona optimizar procesos, diseñar soluciones robustas y escalar proyectos mediante buenas prácticas de desarrollo.',
+  profile: 'Desarrollador Full Stack & Middleware con experiencia en automatización de procesos, integración de sistemas empresariales y analítica e-commerce. Trabajo actualmente con Node.js, TypeScript, NestJS/Express, React, MongoDB, PostgreSQL, integraciones con SAP Business One Service Layer y despliegue en VPS Linux (Nginx, PM2), Google Cloud Functions, Vercel y Netlify.',
   stack: {
-    frontend: 'HTML, CSS, Tailwind, JavaScript, React, Redux',
-    backend: 'Node.js, Express, Nest.js, Firebase (Realtime Database, Firestore), Cloud Functions',
-    db: 'PostgreSQL, MySQL, MongoDB, Sequelize, Mongoose',
-    devops: 'Docker, Vercel, Netlify, Google Cloud (Blaze Plan)',
-    integrations: 'SAP Business One (Service Layer), Webhooks, Facturante API',
-    tools: 'Git, Postman, Excel scripting, APIs externas (Maps, Weather, etc.)'
+    frontend: 'React, TypeScript, JavaScript (ES6+), Tailwind CSS, HTML, CSS',
+    backend: 'Node.js, NestJS, Express, Cloud Functions, Firebase',
+    db: 'MongoDB, PostgreSQL, MySQL, Mongoose, Sequelize',
+    devops: 'Linux VPS (Nginx, PM2), Docker, Google Cloud, Netlify, Vercel',
+    integrations: 'SAP Business One (Service Layer / OData), SAP HANA DB (@sap/hana-client), Shopify API, MercadoLibre API, Facturante API, Webhooks',
+    tools: 'Git, GitHub, Postman, ExcelJS / Automatización de reportes, APIs REST'
   },
   experience: [
     {
       role: 'Middleware & Full Stack Developer – Distrinando',
       period: 'Ago 2023 – Presente · Buenos Aires, Argentina',
       bullets: [
-        'Integraciones e-commerce (VTEX → Magento → Shopify) ↔ SAP HANA con Node.js + Express + SAP Service Layer.',
-        'Automatización de órdenes: direcciones envío/facturación, lotes, descuentos y pagos diferenciados.',
-        'Facturación dinámica (reserva o común) según disponibilidad de stock en SAP.',
-        'Emisión fiscal con Facturante API y Webhooks para foliado automático.',
-        'Conciliaciones y reportes (ventas, stock, clientes) y automatización administrativa.',
-        'Funciones críticas en Google Cloud Functions.'
+        'Integraciones e-commerce (Shopify, MercadoLibre, VTEX, Magento) ↔ SAP HANA con Node.js, NestJS/Express y SAP Service Layer.',
+        'Consultas asíncronas híbridas: UserQueries via Service Layer (session locks) + ejecución SQL directa en SAP HANA DB con connection pooling, paginación y exportación masiva ExcelJS/gzip.',
+        'Plataformas de analítica multi-tienda (Shopify y MercadoLibre) con sync incremental, OAuth persistente, MongoDB, Nginx y PM2.',
+        'Alertador de stock cross-channel cruzando almacén SAP Service Layer contra APIs e-commerce.',
+        'Automatización de órdenes: direcciones envío/facturación, lotes, descuentos, pagos diferenciados y facturación dinámica.',
+        'Emisión fiscal con Facturante API + Webhooks para foliado automático y conciliaciones en Google Cloud Functions.'
       ]
     },
     {

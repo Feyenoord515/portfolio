@@ -93,10 +93,10 @@ export default function About() {
           <div className="h-0.5 w-12 bg-indigo-500/70 rounded mb-5"></div>
 
           <p className="mb-8 leading-relaxed text-slate-200 text-base md:text-lg">
-            Full Stack orientado a integraciones y automatización. Diseño y opero
-            middleware robusto entre e‑commerce y sistemas ERP (SAP Business One Service
-            Layer), APIs con Node/Express y frontends modernos en React. Me enfoco en
-            calidad, observabilidad y entrega continua para lograr impacto real en el negocio.
+            Full Stack orientado a integraciones, analítica y automatización. Diseño y opero
+            middleware robusto entre e‑commerce (Shopify, MercadoLibre, VTEX) y ERP (SAP Business One
+            Service Layer), APIs con Node.js/NestJS/TypeScript, bases MongoDB y PostgreSQL, y frontends
+            modernos en React. Me enfoco en arquitectura mantenible, observabilidad e impacto real en el negocio.
           </p>
 
           <div className="flex justify-center">

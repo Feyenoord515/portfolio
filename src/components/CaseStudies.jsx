@@ -28,6 +28,45 @@ const cases = [
     ],
     tech: ["Node.js", "Express", "SAP Service Layer", "Mercado Pago API", "GCP Cloud Functions"],
   },
+  {
+    title: "APIs de Analítica Multi-Tienda (Shopify & MercadoLibre)",
+    problem: "Falta de visibilidad consolidada de ventas, stock, reclamos y cancelaciones entre múltiples marcas y canales.",
+    solution:
+      "Servicios Node.js/Express en VPS Linux con MongoDB, PM2 y Nginx; sincronización incremental por crons y renovación automática persistente de tokens OAuth.",
+    impact: "Tableros en tiempo real por marca y SKU sin depender de exportaciones manuales ni sobrecargar las APIs externas.",
+    highlights: [
+      "Ingesta incremental multi-tienda y cálculo de rankings",
+      "Tracking de claims y cancelaciones en MercadoLibre",
+      "Endpoints REST listos para dashboards React",
+    ],
+    tech: ["Node.js", "MongoDB", "PM2", "Nginx", "Shopify API", "MercadoLibre API"],
+  },
+  {
+    title: "Alertador de Stock Cross-Channel (SAP ↔ E-commerce)",
+    problem: "Desfasajes puntuales entre el inventario real en SAP Almacén y las publicaciones activas en tiendas online.",
+    solution:
+      "Servicio local con acceso directo a SAP Service Layer que contrasta stock por SKU contra las APIs de analítica de Shopify y MercadoLibre.",
+    impact: "Detección proactiva de quiebres o diferencias de stock antes de generar ventas sin respaldo.",
+    highlights: [
+      "Cruce automático por SKU entre ERP y canales",
+      "Umbrales configurables de alerta operativa",
+      "Arquitectura desacoplada por seguridad de red",
+    ],
+    tech: ["Node.js", "SAP B1 Service Layer", "REST APIs", "React"],
+  },
+  {
+    title: "Motor de Consultas Asíncronas sobre SAP HANA & Service Layer",
+    problem: "Las consultas pesadas y reportes de gran volumen desde SAP bloqueaban la operación o superaban timeouts vía HTTP estándar.",
+    solution:
+      "Plataforma híbrida que autentica y obtiene UserQueries desde SAP Service Layer (con session locks y ROUTEID), valida/parsea SQL, y ejecuta directamente sobre SAP HANA DB (@sap/hana-client) con connection pooling, paginación, schedules en MongoDB y exportación ExcelJS/gzip.",
+    impact: "Reportes de decenas de miles de filas ejecutados de forma desacoplada, programada y entregados automáticamente por email sin impactar el ERP.",
+    highlights: [
+      "Pool directo a SAP HANA + soporte de parámetros SAP ([%0], [%1], [%2])",
+      "Worker de ejecuciones programadas persistido en MongoDB",
+      "Exportación masiva en ExcelJS y compresión gzip para grandes volúmenes",
+    ],
+    tech: ["Node.js", "SAP HANA Client", "SAP Service Layer", "MongoDB", "ExcelJS", "SQL Parser"],
+  },
 ];
 
 export default function CaseStudies() {

@@ -68,25 +68,26 @@ export const testimonials = [
 ];
 
 export const skills = [
-  "JavaScript",
-  "React",
-  "Redux",
-  "Node",
-  "Firebase",
-  "PostgreSQL",
-  "Sequelize",
+  "TypeScript",
+  "JavaScript (ES6+)",
+  "Node.js",
+  "NestJS",
   "Express",
-  "Material UI",
-   "HTML",
-   "CSS",
-"SCRUM methodologies",
-  "Tailwind",
-  "Git",
-   "Github",
-   "Bootstrap"
+  "React",
+  "Tailwind CSS",
+  "SAP B1 Service Layer",
+  "SAP HANA DB (@sap/hana-client)",
+  "MongoDB",
+  "PostgreSQL",
+  "MySQL",
+  "Shopify & MercadoLibre APIs",
+  "Docker",
+  "Linux / Nginx / PM2",
+  "GCP Cloud Functions",
+  "Git & GitHub",
 ];
 
-// Nuevo contenido senior
+// Experiencia profesional
 export const experiences = [
   {
     company: "Distrinando",
@@ -94,22 +95,27 @@ export const experiences = [
     period: "Ago 2023 – Presente",
     location: "Buenos Aires, AR",
     summary:
-      "Integraciones e-commerce ↔ SAP HANA con Node/Express y Service Layer. Automatización de procesos críticos y emisión fiscal.",
+      "Arquitectura e integraciones e-commerce (Shopify, MercadoLibre, VTEX, Magento) ↔ SAP HANA con Node.js, NestJS/Express y SAP Service Layer. Servicios de analítica y alertas en producción.",
     highlights: [
-      "Orquestación de órdenes: direcciones, lotes, descuentos, pagos",
-      "Facturación dinámica (reserva/común) según disponibilidad de stock",
-      "Integración Facturante API + webhooks para foliado automático",
-      "Conciliaciones y reportes de ventas/stock; automatización administrativa",
-      "Despliegues críticos en Google Cloud Functions",
+      "Orquestación de órdenes: clientes, direcciones, lotes, descuentos y pagos diferenciados",
+      "Integración dual SAP: Service Layer (OData/UserQueries con session locks) + conexión directa a SAP HANA DB (@sap/hana-client con pooling y paginación)",
+      "Motor de consultas asíncronas (SQL parser, schedules en MongoDB y exportación masiva ExcelJS/gzip)",
+      "APIs de analítica multi-tienda (Shopify y MercadoLibre) con sync incremental, OAuth persistente, MongoDB y PM2/Nginx",
+      "Alertador de inventario cross-channel cruzando almacén SAP Service Layer con canales e-commerce",
+      "Facturación dinámica (reserva/común) + integración Facturante API y webhooks para foliado fiscal",
+      "Conciliaciones, reportes programados y funciones críticas en Google Cloud Functions",
     ],
     tech: [
       "Node.js",
+      "TypeScript",
+      "NestJS",
       "Express",
       "SAP B1 Service Layer",
-      "GCP Functions",
-      "Webhooks",
-      "PostgreSQL",
+      "SAP HANA DB",
       "MongoDB",
+      "PostgreSQL",
+      "Nginx / PM2",
+      "GCP Functions",
     ],
   },
   {
@@ -148,24 +154,92 @@ export const experiences = [
 
 export const integrations = [
   {
-    title: "E‑commerce ↔ SAP Business One (Service Layer)",
+    title: "E‑commerce ↔ SAP Business One (Service Layer & HANA DB)",
     description:
-      "Pipeline para sincronizar órdenes, stock y facturación entre VTEX/Magento/Shopify y SAP HANA.",
+      "Middleware híbrido que combina SAP Service Layer (OData/UserQueries) y acceso SQL directo a SAP HANA DB para sincronizar órdenes, stock, facturación y reportes masivos.",
     capabilities: [
-      "Alta de clientes y direcciones; asignación de lotes",
-      "Pagos diferenciados y descuentos",
-      "Facturación automática via Facturante API + webhooks",
-      "Conciliaciones y reportes programados",
+      "Alta de clientes y direcciones; asignación de lotes, pagos diferenciados y facturación dinámica",
+      "Pool de conexiones a SAP HANA (@sap/hana-client) con paginación y validación SQL",
+      "Manejo de sesiones Service Layer con locks de concurrencia y ROUTEID",
+      "Emisión fiscal automática vía Facturante API + webhooks y conciliaciones",
     ],
     tech: [
       "Node.js",
       "Express",
-      "SAP B1 SL",
+      "SAP B1 SL (OData)",
+      "SAP HANA DB",
       "GCP Functions",
       "PostgreSQL",
-      "MongoDB",
       "Webhooks",
     ],
-    links: [{ label: "Contacto para demo", href: "#contact" }],
+    links: [{ label: "Consultar por arquitectura", href: "#contact" }],
+  },
+  {
+    title: "Plataformas de Analítica & Monitoreo (Shopify / MeLi)",
+    description:
+      "Microservicios en producción sobre VPS Linux (Nginx + PM2 + MongoDB) para consolidar ventas, rankings, reclamos y stock multi-marca.",
+    capabilities: [
+      "Sync incremental automático con renovación persistente de tokens OAuth",
+      "Rankings de productos, métricas de cancelaciones/reclamos y stock por SKU",
+      "Alertador local que cruza SAP Almacén contra APIs de Shopify y MercadoLibre",
+      "Dashboards operativos en React + Tailwind CSS",
+    ],
+    tech: [
+      "Node.js",
+      "MongoDB",
+      "Shopify API",
+      "MercadoLibre API",
+      "Nginx",
+      "PM2",
+      "React",
+    ],
+    links: [{ label: "Ver casos de estudio", href: "#case-studies" }],
+  },
+];
+
+export const currentProjects = [
+  {
+    title: "Abastecer 500",
+    category: "Logística & Stock SAP",
+    domainLabel: "devhub / abastecer-500",
+    description:
+      "Tablero operativo y ejecutivo para planificación y reposición del depósito e‑commerce (Almacén 500), analizando curvas completas/rotas y disponibilidad real en SAP Business One.",
+    image: "/current/abastecer500-ejecutivo.png",
+    views: [
+      { label: "Vista Ejecutiva", image: "/current/abastecer500-ejecutivo.png" },
+      { label: "Vista Operativa", image: "/current/abastecer500.png" },
+    ],
+    tech: ["React", "Tailwind CSS", "Node.js", "SAP B1 Service Layer"],
+  },
+  {
+    title: "Dashboard iisnode",
+    category: "Observabilidad & Infraestructura",
+    domainLabel: "devhub / iisnode-dashboard",
+    description:
+      "Panel de monitoreo para servicios Node.js corriendo bajo IIS / iisnode: inspección de logs en tiempo real, estado de procesos, tiempos de respuesta y diagnóstico rápido de errores.",
+    image: "/current/dashboard-iisnode.png",
+    tech: ["Node.js", "Express", "IIS / iisnode", "React"],
+  },
+  {
+    title: "Monitor Facturante",
+    category: "Facturación Fiscal & Webhooks",
+    domainLabel: "devhub / monitor-facturante",
+    description:
+      "Consola de seguimiento para emisión de comprobantes electrónicos vía Facturante API y webhooks de foliado automático en SAP, con detección de rechazos y reintentos.",
+    image: "/current/monitor-facturante.png",
+    tech: ["Node.js", "Facturante API", "Webhooks", "SAP B1 SL"],
+  },
+  {
+    title: "Monitor de Procesamiento E‑commerce",
+    category: "Orquestación de Órdenes",
+    domainLabel: "devhub / monitor-ecommerce",
+    description:
+      "Visor end-to-end del pipeline de órdenes entre tiendas online y SAP HANA: seguimiento de colas, estados de sincronización, lotes, pagos, KPIs de throughput horario y resolución de desvíos.",
+    image: "/current/monitor-ecommerce-kpis.png",
+    views: [
+      { label: "Vista KPIs", image: "/current/monitor-ecommerce-kpis.png" },
+      { label: "Vista Órdenes", image: "/current/monitor-ecommerce.png" },
+    ],
+    tech: ["Node.js", "MongoDB", "PostgreSQL", "SAP HANA", "React"],
   },
 ];
