@@ -1,4 +1,4 @@
-// Genera un PDF simple del CV en /public usando PDFKit
+// Genera un PDF profesional del CV en /public usando PDFKit
 // Ejecutar: npm run cv:build
 
 const fs = require('fs');
@@ -10,159 +10,215 @@ const outPath = path.join(outDir, 'Nahuel-Enrique-Molinari-CV.pdf');
 
 if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
-// Contenido del CV (texto plano + mínimos estilos tipográficos)
-const cv = {
-  name: 'Nahuel Enrique Molinari',
-  title: 'Full Stack Developer | Integración de Sistemas | SAP | E-commerce',
-  contact: 'n.enriquemolinari@gmail.com | +54 11 5220-1322 | Buenos Aires, Argentina',
-  links: [
-    { label: 'GitHub', display: 'github.com/Feyenoord515', url: 'https://github.com/Feyenoord515' },
-    { label: 'Portfolio', display: 'nahuelenriqueportfolio.netlify.app', url: 'https://nahuelenriqueportfolio.netlify.app/' }
-  ],
-  profile: 'Desarrollador Full Stack & Middleware con experiencia en automatización de procesos, integración de sistemas empresariales y analítica e-commerce. Trabajo actualmente con Node.js, TypeScript, NestJS/Express, React, MongoDB, PostgreSQL, integraciones con SAP Business One Service Layer y despliegue en VPS Linux (Nginx, PM2), Google Cloud Functions, Vercel y Netlify.',
-  stack: {
-    frontend: 'React, TypeScript, JavaScript (ES6+), Tailwind CSS, HTML, CSS',
-    backend: 'Node.js, NestJS, Express, Cloud Functions, Firebase',
-    db: 'MongoDB, PostgreSQL, MySQL, Mongoose, Sequelize',
-    devops: 'Linux VPS (Nginx, PM2), Docker, Google Cloud, Netlify, Vercel',
-    integrations: 'SAP Business One (Service Layer / OData), SAP HANA DB (@sap/hana-client), Shopify API, MercadoLibre API, Facturante API, Webhooks',
-    tools: 'Git, GitHub, Postman, ExcelJS / Automatización de reportes, APIs REST'
-  },
-  experience: [
-    {
-      role: 'Middleware & Full Stack Developer – Distrinando',
-      period: 'Ago 2023 – Presente · Buenos Aires, Argentina',
-      bullets: [
-        'Integraciones e-commerce (Shopify, MercadoLibre, VTEX, Magento) ↔ SAP HANA con Node.js, NestJS/Express y SAP Service Layer.',
-        'Consultas asíncronas híbridas: UserQueries via Service Layer (session locks) + ejecución SQL directa en SAP HANA DB con connection pooling, paginación y exportación masiva ExcelJS/gzip.',
-        'Plataformas de analítica multi-tienda (Shopify y MercadoLibre) con sync incremental, OAuth persistente, MongoDB, Nginx y PM2.',
-        'Alertador de stock cross-channel cruzando almacén SAP Service Layer contra APIs e-commerce.',
-        'Automatización de órdenes: direcciones envío/facturación, lotes, descuentos, pagos diferenciados y facturación dinámica.',
-        'Emisión fiscal con Facturante API + Webhooks para foliado automático y conciliaciones en Google Cloud Functions.'
-      ]
-    },
-    {
-      role: 'Full Stack Developer – IemData',
-      period: 'Feb 2023 – Oct 2023 · Buenos Aires, Argentina',
-      bullets: [
-        'Funcionalidades para tiendas con React (Vite), Redux, Node.js, Nest, Express.',
-        'Conexión con MySQL, PostgreSQL y MongoDB.',
-        'Participación de punta a punta aplicando Scrum.'
-      ]
-    },
-    {
-      role: 'Full Stack Developer – ONG Grupo Barrial',
-      period: 'Dic 2022 – Ene 2023 · Buenos Aires, Argentina',
-      bullets: [
-        'Herramientas educativas con Firebase, Docker y AntDesign.',
-        'Apps: Ta-te-ti, reproductor de música, app del clima, entre otras.'
-      ]
-    }
-  ],
-  projects: [
-    'ChatApp (2023): React, Redux, Firebase Firestore/Auth.',
-    'Recipes App (2023): React, Redux, Node.js, Express, PostgreSQL.',
-    'Wine E-commerce (2022): búsquedas, filtros y administración.'
-  ],
-  education: [
-    'Desarrollador Full Stack Web – Henry Bootcamp (700 hs) · 2022',
-    'Curso de SAP Business One – Prime Institute · 2023',
-    'Curso de Firebase para Web – YouTube · 2023',
-    'Curso de Docker – Udemy · 2022',
-    'Curso de Metodología Scrum – Udemy · 2022'
-  ],
-  languages: 'Inglés: Nivel Intermedio (B1)'
+const COLORS = {
+  primary: '#1e3a8a',
+  accent: '#1d4ed8',
+  text: '#1f2937',
+  muted: '#4b5563',
+  line: '#cbd5e1',
 };
 
-function writeBullets(doc, items, opts = {}) {
-  const { indent = 18, bullet = '•', lineGap = 4 } = opts;
-  items.forEach((t) => {
-    doc.text(`${bullet} ${t}`, { indent, lineGap });
-  });
+const cv = {
+  name: 'Nahuel Enrique Molinari',
+  title: 'Full Stack & Integrations Developer | SAP B1 (Service Layer & HANA) | Middleware & E-commerce',
+  contact: 'n.enriquemolinari@gmail.com  |  +54 11 5220-1322  |  Buenos Aires, Argentina',
+  links: [
+    { label: 'LinkedIn', display: 'linkedin.com/in/nahuel-enrique-molinari', url: 'https://www.linkedin.com/in/nahuel-enrique-molinari' },
+    { label: 'GitHub', display: 'github.com/Feyenoord515', url: 'https://github.com/Feyenoord515' },
+    { label: 'Portfolio', display: 'nahuelenriqueportfolio.netlify.app', url: 'https://nahuelenriqueportfolio.netlify.app/' },
+  ],
+  profile:
+    'Desarrollador Full Stack orientado a Backend, Middleware e Integraciones, con sólida trayectoria automatizando procesos de negocio, sincronizando sistemas empresariales e infraestructura e-commerce. Especializado en Node.js (TypeScript, NestJS, Express), React y ecosistemas SAP Business One (Service Layer OData y acceso SQL directo a SAP HANA DB). Experiencia en operación de microservicios en producción sobre VPS Linux (Nginx, PM2, MongoDB), Google Cloud Functions y tableros de observabilidad.',
+  stack: [
+    { label: 'Backend & Arquitectura', value: 'Node.js, TypeScript, NestJS, Express, REST APIs, Webhooks, Crons' },
+    { label: 'Integraciones Empresariales', value: 'SAP Business One (Service Layer OData), SAP HANA DB (@sap/hana-client), Shopify API, MercadoLibre API, Facturante API' },
+    { label: 'Frontend', value: 'React, Vite, Tailwind CSS, JavaScript (ES6+), Redux, HTML5, CSS3' },
+    { label: 'Bases de Datos', value: 'MongoDB, PostgreSQL, MySQL, Mongoose, Sequelize' },
+    { label: 'Infraestructura & Cloud', value: 'Linux VPS (Nginx, PM2), Google Cloud Functions, Docker, IIS / iisnode, Netlify, Vercel' },
+    { label: 'Herramientas & Prácticas', value: 'Git, GitHub, Postman, ExcelJS, SQL Parser, Scrum' },
+  ],
+  experience: [
+    {
+      role: 'Middleware & Full Stack Developer - Distrinando',
+      period: 'Agosto 2023 - Presente  |  Buenos Aires, Argentina (Híbrido)',
+      bullets: [
+        {
+          lead: 'Arquitectura de Integraciones:',
+          text: 'Diseño y operación de middleware con Node.js, NestJS/Express y SAP Service Layer conectando Shopify, MercadoLibre, VTEX y Magento con SAP HANA.',
+        },
+        {
+          lead: 'Consultas Asíncronas SAP HANA:',
+          text: 'Motor híbrido con UserQueries vía Service Layer (session locks y ROUTEID) + ejecución SQL directa en SAP HANA (@sap/hana-client con connection pooling, paginación, schedules en MongoDB y exportación masiva ExcelJS/gzip).',
+        },
+        {
+          lead: 'Analítica Multi-Tienda & VPS:',
+          text: 'APIs de analítica para Shopify y MercadoLibre en VPS Linux (Node.js v22, MongoDB, PM2, Nginx) con sync incremental, renovación persistente de OAuth y seguimiento de claims/cancelaciones.',
+        },
+        {
+          lead: 'Tableros Operativos & Observabilidad:',
+          text: 'Desarrollo de herramientas internas en React + Tailwind: Abastecer 500 (reposición y curvas de stock SAP), Monitor de Procesamiento E-commerce, Monitor Facturante y Dashboard iisnode.',
+        },
+        {
+          lead: 'Facturación Fiscal & Cloud:',
+          text: 'Emisión electrónica vía Facturante API + webhooks para foliado automático, facturación dinámica por disponibilidad de stock y conciliaciones automatizadas en Google Cloud Functions.',
+        },
+      ],
+    },
+    {
+      role: 'Full Stack Developer - IemData',
+      period: 'Febrero 2023 - Octubre 2023  |  Buenos Aires, Argentina (Remoto)',
+      bullets: [
+        {
+          lead: 'Desarrollo Web:',
+          text: 'Creación de módulos escalables y optimización frontend para tiendas virtuales con React (Vite) y Redux.',
+        },
+        {
+          lead: 'APIs & Bases de Datos:',
+          text: 'Implementación de servicios backend con Node.js (NestJS y Express) integrados con MySQL, PostgreSQL y MongoDB bajo metodología Scrum.',
+        },
+      ],
+    },
+    {
+      role: 'Full Stack Developer (Ad honorem) - ONG Grupo Barrial',
+      period: 'Agosto 2022 - Enero 2023  |  Buenos Aires, Argentina',
+      bullets: [
+        {
+          lead: 'Software Educativo:',
+          text: 'Aplicaciones web interactivas con React, Ant Design, Firebase y estandarización de entornos con Docker.',
+        },
+      ],
+    },
+  ],
+  projects: [
+    {
+      lead: 'Plataforma de Analítica & Alertas Cross-Channel:',
+      text: 'Cruce automático de stock entre SAP Almacén 500 y canales Shopify/MercadoLibre para detección temprana de quiebres.',
+    },
+    {
+      lead: 'Winery E-commerce & ChatApp:',
+      text: 'Plataforma e-commerce PERN con panel administrativo y aplicación corporativa en tiempo real con Firebase Firestore/Auth.',
+    },
+  ],
+  education: [
+    'Desarrollador Full Stack Web - Henry Bootcamp (700 horas de código)  |  2022',
+    'Curso especializado en SAP Business One - Prime Institute  |  2023',
+    'Especialización en Docker & Metodología Scrum - Udemy  |  2022',
+  ],
+  languages: 'Español: Nativo  |  Inglés: Nivel Intermedio (B1)',
+};
+
+function ensureSpace(doc, neededHeight) {
+  if (doc.y + neededHeight > doc.page.height - doc.page.margins.bottom) {
+    doc.addPage();
+  }
+}
+
+function drawSectionTitle(doc, title) {
+  ensureSpace(doc, 40);
+  doc.moveDown(0.5);
+  doc.font('Helvetica-Bold').fontSize(12).fillColor(COLORS.primary).text(title);
+  const y = doc.y + 2;
+  doc
+    .moveTo(doc.page.margins.left, y)
+    .lineTo(doc.page.width - doc.page.margins.right, y)
+    .lineWidth(0.8)
+    .strokeColor(COLORS.line)
+    .stroke();
+  doc.moveDown(0.45);
+  doc.fillColor(COLORS.text);
+}
+
+function writeLeadBullet(doc, lead, text) {
+  ensureSpace(doc, 26);
+  const left = doc.page.margins.left + 10;
+  const width = doc.page.width - doc.page.margins.left - doc.page.margins.right - 10;
+  doc
+    .font('Helvetica-Bold')
+    .fontSize(9.5)
+    .fillColor(COLORS.text)
+    .text(`- ${lead} `, left, doc.y, { width, continued: true, lineGap: 2 })
+    .font('Helvetica')
+    .text(text, { width, lineGap: 2 });
+  doc.moveDown(0.2);
 }
 
 function createPdf() {
-  const doc = new PDFDocument({ size: 'A4', margin: 50 });
+  const doc = new PDFDocument({ size: 'A4', margin: 44 });
   const stream = fs.createWriteStream(outPath);
   doc.pipe(stream);
-  // Encabezado
-  doc
-    .fontSize(22)
-    .font('Helvetica-Bold')
-    .text(cv.name)
-    .moveDown(0.2)
-    .fontSize(12)
-    .font('Helvetica')
-    .fillColor('#444')
-    .text(cv.title)
-    .moveDown(0.2)
-    .text(cv.contact)
-    .moveDown(0.2)
-    .fillColor('#1d4ed8')
-    // Links clicables en una misma línea
-    .text(`${cv.links[0].label}: ${cv.links[0].display}  ·  ${cv.links[1].label}: ${cv.links[1].display}`, {
-      link: undefined,
-      underline: false
-    })
-    .fillColor('#111')
-    .moveDown();
 
-  // Reemplazar la línea anterior por dos enlaces con regiones clicables separadas
-  // Para conservar estilo simple, dibujamos sobre la misma línea con posiciones calculadas mínimas
-  try {
-    const xStart = doc.x;
-    const yStart = doc.y - 16; // subir a la línea de links impresa
-    // Medidas aproximadas de textos para colocar rects de link
-    const txt1 = `${cv.links[0].label}: ${cv.links[0].display}`;
-    const sep = '  ·  ';
-    const txt2 = `${cv.links[1].label}: ${cv.links[1].display}`;
-    const w1 = doc.widthOfString(txt1, { font: 'Helvetica', size: 12 });
-    const wSep = doc.widthOfString(sep, { font: 'Helvetica', size: 12 });
-    const h = doc.currentLineHeight();
-    // Link 1
-    doc.link(xStart, yStart, w1, h, { url: cv.links[0].url });
-    // Link 2
-    const x2 = xStart + w1 + wSep;
-    const w2 = doc.widthOfString(txt2, { font: 'Helvetica', size: 12 });
-    doc.link(x2, yStart, w2, h, { url: cv.links[1].url });
-  } catch {}
+  const pageWidth = doc.page.width - doc.page.margins.left - doc.page.margins.right;
 
-  // Perfil
-  doc.font('Helvetica-Bold').text('Perfil Profesional').moveDown(0.2);
-  doc.font('Helvetica').fontSize(11).text(cv.profile, { lineGap: 4 }).moveDown();
+  // Encabezado centrado
+  doc.font('Helvetica-Bold').fontSize(20).fillColor(COLORS.primary).text(cv.name, { align: 'center' });
+  doc.moveDown(0.15);
+  doc.font('Helvetica-Bold').fontSize(10).fillColor(COLORS.text).text(cv.title, { align: 'center' });
+  doc.moveDown(0.15);
+  doc.font('Helvetica').fontSize(9).fillColor(COLORS.muted).text(cv.contact, { align: 'center' });
+  doc.moveDown(0.2);
 
-  // Stack
-  doc.font('Helvetica-Bold').text('Stack Tecnológico').moveDown(0.2);
-  doc.font('Helvetica').fontSize(11);
-  doc.text(`Frontend: ${cv.stack.frontend}`);
-  doc.text(`Backend: ${cv.stack.backend}`);
-  doc.text(`Bases de Datos: ${cv.stack.db}`);
-  doc.text(`Infraestructura y DevOps: ${cv.stack.devops}`);
-  doc.text(`Integraciones Empresariales: ${cv.stack.integrations}`);
-  doc.text(`Herramientas adicionales: ${cv.stack.tools}`).moveDown();
+  // Links centrados y clicables
+  doc.font('Helvetica').fontSize(8.8);
+  const linkLine = cv.links.map((l) => l.display).join('   |   ');
+  const lineW = doc.widthOfString(linkLine);
+  const startX = doc.page.margins.left + Math.max(0, (pageWidth - lineW) / 2);
+  const linkY = doc.y;
+  let cursorX = startX;
+  cv.links.forEach((l, i) => {
+    const labelText = l.display;
+    const w = doc.widthOfString(labelText);
+    doc.fillColor(COLORS.accent).text(labelText, cursorX, linkY, {
+      width: w + 4,
+      underline: true,
+    });
+    doc.link(cursorX, linkY, w, 12, l.url);
+    cursorX += w;
+    if (i < cv.links.length - 1) {
+      const sep = '   |   ';
+      const sepW = doc.widthOfString(sep);
+      doc.fillColor(COLORS.muted).text(sep, cursorX, linkY, { width: sepW + 4, underline: false });
+      cursorX += sepW;
+    }
+  });
+  doc.x = doc.page.margins.left;
+  doc.y = linkY + 14;
 
-  // Experiencia
-  doc.font('Helvetica-Bold').text('Experiencia Profesional').moveDown(0.4);
-  cv.experience.forEach((e) => {
-    doc.font('Helvetica-Bold').text(e.role);
-    doc.font('Helvetica-Oblique').fillColor('#555').text(e.period).fillColor('#111');
-    writeBullets(doc, e.bullets, { indent: 14 });
-    doc.moveDown(0.6);
+  // Perfil Profesional
+  drawSectionTitle(doc, 'Perfil Profesional');
+  doc.font('Helvetica').fontSize(9.5).fillColor(COLORS.text).text(cv.profile, { lineGap: 2.5, align: 'left' });
+
+  // Stack Tecnológico
+  drawSectionTitle(doc, 'Stack Tecnológico');
+  cv.stack.forEach((item) => writeLeadBullet(doc, `${item.label}:`, item.value));
+
+  // Experiencia Profesional
+  drawSectionTitle(doc, 'Experiencia Profesional');
+  cv.experience.forEach((exp) => {
+    ensureSpace(doc, 48);
+    doc.font('Helvetica-Bold').fontSize(10.5).fillColor(COLORS.text).text(exp.role);
+    doc.font('Helvetica-Oblique').fontSize(9).fillColor(COLORS.muted).text(exp.period);
+    doc.moveDown(0.25);
+    exp.bullets.forEach((b) => writeLeadBullet(doc, b.lead, b.text));
+    doc.moveDown(0.3);
   });
 
-  // Proyectos
-  doc.font('Helvetica-Bold').text('Proyectos Destacados').moveDown(0.2);
-  writeBullets(doc, cv.projects, { indent: 14 });
-  doc.moveDown(0.6);
+  // Proyectos Destacados
+  drawSectionTitle(doc, 'Soluciones & Proyectos Destacados');
+  cv.projects.forEach((p) => writeLeadBullet(doc, p.lead, p.text));
 
-  // Formación
-  doc.font('Helvetica-Bold').text('Formación Académica').moveDown(0.2);
-  writeBullets(doc, cv.education, { indent: 14 });
-  doc.moveDown(0.6);
+  // Formación Académica
+  drawSectionTitle(doc, 'Formación Académica');
+  cv.education.forEach((ed) => {
+    ensureSpace(doc, 18);
+    doc.font('Helvetica').fontSize(9.5).fillColor(COLORS.text).text(`- ${ed}`, doc.page.margins.left + 10, doc.y, {
+      lineGap: 2,
+    });
+  });
 
   // Idiomas
-  doc.font('Helvetica-Bold').text('Idiomas').moveDown(0.2);
-  doc.font('Helvetica').text(cv.languages);
+  drawSectionTitle(doc, 'Idiomas');
+  doc.font('Helvetica').fontSize(9.5).fillColor(COLORS.text).text(cv.languages, doc.page.margins.left + 10, doc.y);
+
   doc.end();
   stream.on('finish', () => {
     console.log(`CV generado en: ${outPath}`);
